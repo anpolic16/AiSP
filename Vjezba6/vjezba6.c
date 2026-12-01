@@ -67,6 +67,7 @@ void ispis2(Pozicija1 P) {
 }
 int main()
 {
+    srand(time(NULL));
     struct Stog stog1 = {0,NULL};
     Push(&stog1);
     Push(&stog1);
