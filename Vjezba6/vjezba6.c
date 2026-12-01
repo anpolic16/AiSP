@@ -1,1 +1,97 @@
-
+#include <stdio.h>
+#include <stdlib.h>
+typedef struct Stog* Pozicija;
+struct Stog {
+    int el;
+    Pozicija next;
+};
+typedef struct Red* Pozicija1;
+struct Red {
+    int el;
+    Pozicija1 next;
+};
+void StaviURed(Pozicija1 P, int x) {
+    while (P->next != NULL) {
+        P = P->next;
+    }
+    Pozicija1 zadnji = (Pozicija1)malloc(sizeof(struct Red));
+    if (zadnji == NULL) {
+        printf("Neuspjesna alokacija!");
+        return;
+    }
+    zadnji->el = x;
+    zadnji->next = NULL;
+    P->next = zadnji;
+}
+void SkiniSReda(Pozicija1 P) {
+    if (P->next == NULL) {
+        printf("Red je prazan!");
+        return;
+    }
+    Pozicija1 temp = P->next;
+    P->next = temp->next;
+    free(temp);
+}
+void Push(Pozicija P) {
+    Pozicija novi = (Pozicija)malloc(sizeof(struct Stog));
+    if (novi == NULL) {
+        printf("Neuspjesna alokacija!");
+        return;
+    }
+    novi->el = rand() % 90 + 10;
+    novi->next = P->next;
+    P->next = novi;
+}
+void Pop(Pozicija P) {
+    if (P->next == NULL) {
+        printf("Element ne postoji!");
+        return;
+    }
+    Pozicija temp = P->next;
+    P->next = temp->next;
+    free(temp);
+    }
+void ispis(Pozicija P) {
+    P = P->next;
+    while (P != NULL) {
+        printf("%d, ", P->el);
+        P = P->next;
+    }
+}
+void ispis2(Pozicija1 P) {
+    P = P->next;
+    while (P != NULL) {
+        printf("%d, ", P->el);
+        P = P->next;
+    }
+}
+int main()
+{
+    struct Stog stog1 = {0,NULL};
+    Push(&stog1);
+    Push(&stog1);
+    Push(&stog1);
+    Push(&stog1);
+    Push(&stog1);
+    ispis(&stog1);
+    Pop(&stog1);
+    printf("\nNovi stog je: ");
+    ispis(&stog1);
+    Pop(&stog1);
+    printf("\nNovi stog je: ");
+    ispis(&stog1);
+    struct Red red1 = {0, NULL};
+    StaviURed(&red1, 23);
+    StaviURed(&red1, 26);
+    StaviURed(&red1, 29);
+    StaviURed(&red1, 46);
+    printf("\nNovi red je: ");
+    ispis2(&red1);
+    printf("\nNovi red nakon skidanja elementa je: ");
+    SkiniSReda(&red1);
+    ispis2(&red1);
+    printf("\nNovi red nakon skidanja elementa je: ");
+    SkiniSReda(&red1);
+    ispis2(&red1);
+    return 0;
+}
