@@ -38,7 +38,7 @@ void Push(Pozicija P) {
         printf("Neuspjesna alokacija!");
         return;
     }
-    novi->el = rand() % 90 + 10;
+    novi->el = rand() % 90 + 11;
     novi->next = P->next;
     P->next = novi;
 }
