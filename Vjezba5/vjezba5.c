@@ -44,8 +44,10 @@ void Unija(Pozicija L1, Pozicija L2, Pozicija P) {
             L2 = L2->next;
         }
     }
-    if (L1 == NULL)
-        L1 = L2;
+    while (L2 != NULL) {
+        UnosSort(P, L2->el);
+        L2 = L2->next;
+    }
     while (L1 != NULL) {
         UnosSort(P, L1->el);
         L1 = L1->next;
